@@ -7,6 +7,7 @@
 [sub_resource type="Resource" id="Resource_mu043"]
 script = ExtResource("2_exgou")
 name = "Burn"
+duration = 5.0
 metadata/_custom_type_script = "uid://bmx5227xnhybm"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_exgou"]
@@ -36,6 +37,7 @@ animations = [{
 [node name="FireTrap" type="Node2D" unique_id=1952756675 groups=["trap"]]
 script = ExtResource("1_suvaw")
 burn_effect = SubResource("Resource_mu043")
+damage = 0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=756050088]
 position = Vector2(8, 8)

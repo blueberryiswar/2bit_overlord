@@ -4,6 +4,9 @@ extends Node
 var active_effects : Dictionary = {}  # StatusEffect -> {remaining: float, next_tick: float}
 
 func apply_effect(effect: StatusEffect) -> void:
+	var target = get_parent()
+	if target is Hero and target.blocks_effect(effect):
+		return
 	if active_effects.has(effect):
 		active_effects[effect].remaining = effect.duration
 		return
