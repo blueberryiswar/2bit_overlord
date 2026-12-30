@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://xkqpqopy4565"]
+
+[ext_resource type="Texture2D" uid="uid://cvwubaphrcea1" path="res://assets/2bitOverlord1.png" id="1_0byv1"]
+[ext_resource type="Script" uid="uid://pwodmdciyxvk" path="res://scripts/title.gd" id="1_k86xs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k86xs"]
+size = Vector2(263.5, 403)
+
+[node name="Title" type="Node2D" unique_id=1436106557]
+texture_filter = 1
+script = ExtResource("1_k86xs")
+target_scene_path = "uid://dm2xiavfiqacc"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1634583613]
+position = Vector2(400, 300)
+scale = Vector2(2, 2)
+texture = ExtResource("1_0byv1")
+hframes = 3
+
+[node name="Dragon" type="Area2D" parent="." unique_id=27193090]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon" unique_id=458525183]
+position = Vector2(258.5, 321.5)
+shape = SubResource("RectangleShape2D_k86xs")
+
+[node name="Lich" type="Area2D" parent="." unique_id=2021076410]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lich" unique_id=27503009]
+position = Vector2(532.25, 322)
+shape = SubResource("RectangleShape2D_k86xs")
+
+[connection signal="input_event" from="Dragon" to="." method="_on_dragon_input_event"]
+[connection signal="mouse_entered" from="Dragon" to="." method="_on_dragon_mouse_entered"]
+[connection signal="mouse_exited" from="Dragon" to="." method="_on_dragon_mouse_exited"]
+[connection signal="input_event" from="Lich" to="." method="_on_lich_input_event"]
+[connection signal="mouse_entered" from="Lich" to="." method="_on_lich_mouse_entered"]
+[connection signal="mouse_exited" from="Lich" to="." method="_on_lich_mouse_exited"]
