@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var coins : int = 1
 @export var steals_amount : int = 2
 @export var shader_material : ShaderMaterial = preload("res://objects/shaders/hint_color.tres")
+@export var abilities : Array[CustomAbility] = []
 var wait = false
 var goal = Vector2i(8,8)
 var lastPosition : Vector2i
@@ -15,6 +16,8 @@ var thief = false
 
 const SPEED : float = 15.0
 var path_queue = []
+
+
 
 func _ready() -> void:
 	if shader_material:
@@ -28,7 +31,16 @@ func flash(color : Color) -> void:
 		func(alpha): mat.set_shader_parameter("solid_color", Color(color.r, color.g, color.b, alpha)),
 		1.0, 0.0, 0.15
 	)
-	
+
+func on_spawn() -> void:
+	for ability in abilities:
+		ability.on_spawn(self)
+
+func avoids_trap(trap: Node) -> bool:
+	return abilities.any(func(a): return a.avoids_trap(self, trap))
+
+func blocks_effect(effect: StatusEffect) -> bool:
+	return abilities.any(func(a): return a.blocks_effect(self, effect))
 
 func start_path_to(goal_map_pos: Vector2i):
 	var local_start = tile_map.to_local(global_position)

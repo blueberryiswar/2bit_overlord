@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://ca7cpmliqpdve"]
 
 [ext_resource type="Script" uid="uid://c6taim852h4b1" path="res://scripts/hero.gd" id="1_s1rxt"]
+[ext_resource type="Script" uid="uid://dhrrpkks8tko1" path="res://scripts/custom_ability.gd" id="2_hgyue"]
 [ext_resource type="PackedScene" uid="uid://bw1l1pqc50r7x" path="res://objects/status_effect_receiver.tscn" id="2_lyxbq"]
+[ext_resource type="Script" uid="uid://uku32kkectpw" path="res://scripts/abilities/dodge_ability.gd" id="3_2ecko"]
 [ext_resource type="Material" uid="uid://bqunx317ldpu8" path="res://objects/shaders/hint_color.tres" id="3_p0ypw"]
 [ext_resource type="Texture2D" uid="uid://42gw0utfxns2" path="res://assets/rogue.png" id="3_s1rxt"]
+
+[sub_resource type="Resource" id="Resource_2ecko"]
+script = ExtResource("3_2ecko")
+metadata/_custom_type_script = "uid://uku32kkectpw"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqjy0"]
 size = Vector2(16, 16)
@@ -104,11 +110,9 @@ z_index = 1
 collision_layer = 131
 collision_mask = 131
 script = ExtResource("1_s1rxt")
-placeholder = 4
-hero_type = "Rogue"
-description = "Chance to dodge trap"
 health = 2
 steals_amount = 5
+abilities = Array[ExtResource("2_hgyue")]([SubResource("Resource_2ecko")])
 
 [node name="StatusEffectReceiver" parent="." unique_id=557122280 instance=ExtResource("2_lyxbq")]
 

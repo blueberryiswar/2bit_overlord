@@ -18,6 +18,7 @@ func _ready() -> void:
 	GameManager.hero_died.connect(on_hero_exit)
 	GameManager.hero_escaped.connect(on_hero_exit)
 	GameManager.number_of_waves = waves.size()
+	GameManager.hero_summoned.connect(func(): remaining_enemies += 1)
 
 func build_from(data: LevelData) -> void:
 	tile_map.build_from(data)

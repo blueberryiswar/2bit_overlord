@@ -20,6 +20,7 @@ func spawn_hero() -> void:
 	hero_spawned.emit(hero_data)
 	hero.global_position = global_position
 	hero.start_path_to(target)
+	hero.on_spawn()
 	heroes.remove_at(0)
 	await get_tree().create_timer(spawnDelay).timeout
 	spawn_hero()

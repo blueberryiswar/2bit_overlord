@@ -11,6 +11,9 @@ const DIRECTIONS := {
 	Vector2i(-1, 0): -PI / 2,       # left
 }
 
+func _init() -> void:
+	dodgeable = false
+
 func _process(delta: float) -> void:
 	if current_cooldown > 0:
 		current_cooldown -= delta

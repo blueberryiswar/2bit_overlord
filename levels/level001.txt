@@ -20,6 +20,6 @@ creator: bb
 ################
 
 [waves]
-2:r,r,r,m,k
+2:r,r,h,r,m,k
 2:r,r,m,m,k
 2:r,m,r,r,k,k

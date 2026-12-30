@@ -8,5 +8,5 @@ script = ExtResource("1_re7ui")
 scene = ExtResource("1_bawc0")
 placeholder_frame = 9
 name = "King"
-description = "Leads by example."
+description = "Leads by exampleTakes a lot of punishment"
 metadata/_custom_type_script = "uid://b6wwg2v480ej0"

@@ -8,6 +8,9 @@ signal trap_removed(position : Vector2)
 var used = false
 var hero
 
+var dodgeable : bool = true
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if tile_map:
@@ -34,6 +37,8 @@ func trigger_entered(_body: Node2D):
 	
 func _on_trigger_body_entered(body: Node2D) -> void:
 	if used:
+		return
+	if dodgeable and body is Hero and body.avoids_trap(self):
 		return
 	trigger_entered(body)
 

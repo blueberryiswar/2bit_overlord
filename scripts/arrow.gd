@@ -16,9 +16,10 @@ func _process(_delta: float) -> void:
 func _on_damage_area_body_entered(body: Node2D) -> void:
 	if destroyed:
 		return
-	if body.is_in_group("hero"):
+	if body is Hero:
 		on_hit()
-		body.take_damage(damage)
+		if not body.avoids_trap(self):
+			body.take_damage(damage)
 
 func _on_body_entered(body: Node2D) -> void:
 	if destroyed:
