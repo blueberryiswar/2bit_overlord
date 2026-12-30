@@ -1,0 +1,44 @@
+; level name
+name: levelname
+creator: you
+
+; map, 16 lines, 16 character
+; # : solid wall
+; 0 : digable wall
+; E : Entrance
+; T : Treasure
+; G : Exit
+; . : pre digged path
+[map]
+0000000000000000
+000000E000000000
+0000000000000000
+0000000000000000
+0000000000000000
+0000000000000000
+0000000000000000
+0000000T00000000
+0000000000000000
+0000000000000000
+0000000000000000
+0000000000000000
+0000000000000000
+00000000000G0000
+0000000000000000
+0000000000000000
+
+; waves
+; number: delay between spawns in ms (1000 = 1s)
+; r: rogue
+; m: mage
+; k: knight
+; w: wizard
+; h: hunter
+; c: crusader
+; g: king
+; t: templar
+
+[waves]
+1500:r,r,r,m,k
+1500:r,r,m,m,k
+1500:r,m,r,r,k,k

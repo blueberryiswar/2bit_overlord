@@ -11,13 +11,18 @@ var manually_solid_points : Array[Vector2i] = []
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	astar_grid = AStarGrid2D.new()
-	astar_grid.region = tile_map.get_used_rect()
+	astar_grid.region = Rect2i(0, 0, 16, 16)
 	astar_grid.cell_size = Vector2(16,16)
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	astar_grid.update()
-	update()
+	rebuild()
 	LevelEvents.make_solid.connect(set_solid)
 	LevelEvents.erase_solid.connect(remove_solid)
+
+
+func rebuild() -> void:
+	astar_grid.region = tile_map.get_used_rect()
+	astar_grid.update()
+	update()
 
 func get_my_path(start, to):
 	var id_path = astar_grid.get_id_path(

@@ -3,6 +3,7 @@ extends Trap
 @export var arrow_scene : PackedScene
 @export var cooldown : float = 5.0
 var current_cooldown : float = 0
+var reloading : bool = false
 const DIRECTIONS := {
 	Vector2i(0, -1): 0.0,           # up
 	Vector2i(1, 0): PI / 2,         # right
@@ -13,12 +14,16 @@ const DIRECTIONS := {
 func _process(delta: float) -> void:
 	if current_cooldown > 0:
 		current_cooldown -= delta
+	elif reloading and $Pivot/AnimatedSprite2D.animation != "loaded":
+		$Pivot/AnimatedSprite2D.play("loaded")
+		reloading = false
 
 func shoot() -> void:
 	var arrow = arrow_scene.instantiate()
 	arrow.global_position = $Pivot/ShootPoint.global_position
 	arrow.rotation = $Pivot/ShootPoint.global_rotation
 	get_tree().current_scene.add_child(arrow)
+	reloading = true
 
 func trigger_entered(body: Node2D):
 	if(current_cooldown > 0 or !body.is_in_group("hero")):

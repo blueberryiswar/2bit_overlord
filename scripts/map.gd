@@ -1,17 +1,18 @@
 extends TileMapLayer
 
 const TILE_FLOOR : Vector2i = Vector2i(7,0)
+const TILE_SOLID : Vector2i = Vector2i(6,0)
+const TILE_DIGGABLE : Array[Vector2i] = [Vector2i(0,0), Vector2i(1,0), Vector2i(2,0), Vector2i(3,0), Vector2i(4,0)]
 const TILE_CHEST : Vector2i = Vector2i(9,0)
-const POS_CHEST : Vector2i = Vector2i(8,8)
+
+
+var pos_chest : Vector2i = Vector2i.ZERO
 
 @export var trap_scenes : Dictionary[GameManager.BuildType, PackedScene] = {}
 @export var treasure_scene : PackedScene
 
 var occupied_spaces : Dictionary = {}
 var build_active : bool = false
-
-func _ready() -> void:
-	place_treasure()
 
 func _input(event):
 	# Mouse in viewport coordinates.
@@ -27,6 +28,23 @@ func _process(_delta: float) -> void:
 	if build_active and Input.is_action_pressed("build"):
 		var current_pos = get_local_mouse_position()
 		try_to_build(current_pos)
+		
+func build_from(data: LevelData) -> void:
+	for y in 16:
+		for x in 16:
+			var cell := Vector2i(x, y)
+			match data.rows[y][x]:
+				"#": set_cell(cell, 0, TILE_SOLID)
+				"0": set_cell(cell, 0, TILE_DIGGABLE.pick_random())
+				"T": set_cell(cell, 0, TILE_FLOOR); pos_chest = cell
+				_:   set_cell(cell, 0, TILE_FLOOR)   # '.', E, G
+	place_treasure()
+
+func transition() -> void:
+	for y in 16:
+		for x in 16:
+			await get_tree().create_timer(0.01).timeout
+			set_cell(Vector2i(x, y), 0, TILE_SOLID)
 
 func try_to_build(current_pos : Vector2):
 	# check if within map area
@@ -82,10 +100,10 @@ func dig_into_wall(gridPos:Vector2i) -> void:
 	
 func place_treasure():	
 	var treasure = treasure_scene.instantiate()
-	treasure.global_position = to_global(grid_to_global(POS_CHEST))
+	treasure.global_position = to_global(grid_to_global(pos_chest))
 	get_tree().current_scene.add_child.call_deferred(treasure)
-	dig_into_wall(POS_CHEST)
-	set_occupant(POS_CHEST, treasure)
+	dig_into_wall(pos_chest)
+	set_occupant(pos_chest, treasure)
 
 func is_occupied(pos: Vector2i) -> bool:
 	return occupied_spaces.has(pos)

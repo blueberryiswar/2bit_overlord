@@ -90,7 +90,7 @@ func take_damage(damage : int):
 	if health <= 0:
 		die()
 	else:
-		flash(Color.RED)
+		flash(Color(1,0,0,1))
 
 func escaped():
 	GameManager.on_hero_escaped()
