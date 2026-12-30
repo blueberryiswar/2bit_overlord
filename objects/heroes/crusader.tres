@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://65wjege5ab5y"]
+
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_i06ht"]
+[ext_resource type="PackedScene" uid="uid://b3jydrcf6m03l" path="res://objects/heroes/crusader.tscn" id="1_iobjx"]
+
+[resource]
+script = ExtResource("1_i06ht")
+scene = ExtResource("1_iobjx")
+placeholder_frame = 1
+name = "Crusader"
+description = "Takes even more punishment"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://1louwc0uteg6"]
+
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_o46ql"]
+[ext_resource type="PackedScene" uid="uid://b3fjguvkgg5pf" path="res://objects/heroes/wizard.tscn" id="1_ye54y"]
+
+[resource]
+script = ExtResource("1_o46ql")
+scene = ExtResource("1_ye54y")
+placeholder_frame = 7
+name = "Wizard"
+description = "Avoids magical traps"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"

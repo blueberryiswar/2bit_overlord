@@ -5,14 +5,14 @@ const SIZE : int = 16
 
 # Paths instead of preloads, because the hero scripts need GameManager to exist first.
 const HEROES : Dictionary[String, String] = {
-	"r": "res://objects/heroes/rogue.tscn",
-	"m": "res://objects/heroes/mage.tscn",
-	"k": "res://objects/heroes/knight.tscn",
-	"w": "res://objects/heroes/wizard.tscn",
-	"h": "res://objects/heroes/hunter.tscn",
-	"c": "res://objects/heroes/crusader.tscn",
-	"g": "res://objects/heroes/king.tscn",
-	"p": "res://objects/heroes/paladin.tscn", 
+	"r": "res://objects/heroes/rogue.tres",
+	"m": "res://objects/heroes/mage.tres",
+	"k": "res://objects/heroes/knight.tres",
+	"w": "res://objects/heroes/wizard.tres",
+	"h": "res://objects/heroes/hunter.tres",
+	"c": "res://objects/heroes/crusader.tres",
+	"g": "res://objects/heroes/king.tres",
+	"p": "res://objects/heroes/paladin.tres", 
 }
 
 

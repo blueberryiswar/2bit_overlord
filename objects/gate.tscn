@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0pw8kppjfdrp"]
+
+[ext_resource type="Texture2D" uid="uid://csnno1hjdrpm3" path="res://assets/Gate_2.png" id="1_6x781"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_srs85"]
+size = Vector2(9.5, 16)
+
+[node name="Gate" type="Node2D" unique_id=868876533]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216445764]
+texture = ExtResource("1_6x781")
+hframes = 2
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1958319974]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=378890124]
+position = Vector2(-2.75, 0)
+shape = SubResource("RectangleShape2D_srs85")

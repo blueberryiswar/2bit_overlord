@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://d4he6fbjb0krt"]
+
+[ext_resource type="PackedScene" uid="uid://d4wudsjv70ea" path="res://objects/heroes/paladin.tscn" id="1_2keje"]
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_kiys4"]
+
+[resource]
+script = ExtResource("1_kiys4")
+scene = ExtResource("1_2keje")
+placeholder_frame = 2
+name = "Paladin"
+description = "Takes punishment like breakfast"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"

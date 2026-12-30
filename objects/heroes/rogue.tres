@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://ddkbopvmgm1hj"]
+
+[ext_resource type="PackedScene" uid="uid://ca7cpmliqpdve" path="res://objects/heroes/rogue.tscn" id="1_dvi2i"]
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_ybjdp"]
+
+[resource]
+script = ExtResource("1_ybjdp")
+scene = ExtResource("1_dvi2i")
+placeholder_frame = 4
+name = "Rogue"
+description = "Has a change to dodge attacks"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"

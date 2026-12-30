@@ -104,6 +104,9 @@ z_index = 1
 collision_layer = 131
 collision_mask = 131
 script = ExtResource("1_s1rxt")
+placeholder = 4
+hero_type = "Rogue"
+description = "Chance to dodge trap"
 health = 2
 steals_amount = 5
 

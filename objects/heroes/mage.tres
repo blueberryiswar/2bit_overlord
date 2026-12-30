@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://bfhslobf2x56i"]
+
+[ext_resource type="PackedScene" uid="uid://dflabt8k8aqcc" path="res://objects/heroes/mage.tscn" id="1_0hnmx"]
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_2pm55"]
+
+[resource]
+script = ExtResource("1_2pm55")
+scene = ExtResource("1_0hnmx")
+placeholder_frame = 6
+name = "Mage"
+description = "Takes no damage from fire"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"

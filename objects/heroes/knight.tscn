@@ -104,7 +104,7 @@ collision_layer = 131
 collision_mask = 131
 script = ExtResource("1_ag87y")
 health = 8
-coins = 3
+coins = 5
 
 [node name="StatusEffectReceiver" parent="." unique_id=557122280 instance=ExtResource("2_1wu7s")]
 

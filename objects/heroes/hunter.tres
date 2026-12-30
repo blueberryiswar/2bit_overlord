@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://byaij0c75wcjy"]
+
+[ext_resource type="Script" uid="uid://b6wwg2v480ej0" path="res://scripts/hero_data.gd" id="1_1o7ai"]
+[ext_resource type="PackedScene" uid="uid://c76ncijs6r82b" path="res://objects/heroes/hunter.tscn" id="1_vwk8s"]
+
+[resource]
+script = ExtResource("1_1o7ai")
+scene = ExtResource("1_vwk8s")
+placeholder_frame = 3
+name = "Hunter"
+description = "Proud dog owner"
+metadata/_custom_type_script = "uid://b6wwg2v480ej0"
