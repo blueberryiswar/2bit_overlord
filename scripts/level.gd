@@ -46,6 +46,8 @@ func preview_wave(wave: Wave) -> void:
 		var placeholder = avatar.instantiate()
 		placeholder.global_position = start_pos
 		placeholder.set_sprite(enemy.placeholder_frame)
+		placeholder.title = enemy.name
+		placeholder.info = enemy.description
 		add_child(placeholder)
 		placeholder_list.append(placeholder)
 		start_pos.x += 16.0

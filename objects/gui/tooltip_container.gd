@@ -13,10 +13,13 @@ func _process(_delta: float) -> void:
 	if tooltip_container.visible:
 		tooltip_container.global_position = tooltip_container.get_global_mouse_position() + Vector2(8.0,8.0)
 
-func display(title: String, cost: int) -> void:
-	title_label.text = title
-	cost_label.text = str(cost)
-	tooltip_container.show()
 	
 func hide_tooltip() -> void:
 	tooltip_container.hide()
+
+func display(title: String, info: String) -> void:
+	title_label.text = title
+	cost_label.text = info
+	tooltip_container.show()
+	# shrink again after a longer text
+	tooltip_container.reset_size.call_deferred()

@@ -50,3 +50,11 @@ hframes = 11
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=701342566]
 libraries/ = SubResource("AnimationLibrary_4cd5c")
 autoplay = &"idle"
+
+[node name="HoverArea" type="Control" parent="." unique_id=1064320136]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0

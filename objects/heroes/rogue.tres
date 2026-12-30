@@ -8,5 +8,5 @@ script = ExtResource("1_ybjdp")
 scene = ExtResource("1_dvi2i")
 placeholder_frame = 4
 name = "Rogue"
-description = "Has a change to dodge attacks"
+description = "Has a chance to dodge traps"
 metadata/_custom_type_script = "uid://b6wwg2v480ej0"
