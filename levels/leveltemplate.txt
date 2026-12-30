@@ -28,7 +28,7 @@ creator: you
 0000000000000000
 
 ; waves
-; number: delay between spawns in ms (1000 = 1s)
+; number: delay between spawns in s
 ; r: rogue
 ; m: mage
 ; k: knight
@@ -36,9 +36,9 @@ creator: you
 ; h: hunter
 ; c: crusader
 ; g: king
-; t: templar
+; p: paladin
 
 [waves]
-1500:r,r,r,m,k
-1500:r,r,m,m,k
-1500:r,m,r,r,k,k
+2:r,r,r,m,k
+2.5:r,r,m,m,k
+2:r,m,r,r,k,k
