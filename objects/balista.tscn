@@ -83,8 +83,8 @@ autoplay = "default"
 position = Vector2(-8, -8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Trigger" unique_id=1532470896]
-position = Vector2(8, -19)
-scale = Vector2(0.5, 0.5)
+position = Vector2(8, -45)
+scale = Vector2(0.4, 1.2)
 shape = SubResource("CapsuleShape2D_qjb2k")
 
 [node name="ShootPoint" type="Marker2D" parent="Pivot" unique_id=566175382]

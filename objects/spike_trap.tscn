@@ -19,10 +19,6 @@ region = Rect2(32, 0, 16, 16)
 atlas = ExtResource("2_4yvfh")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mu043"]
-atlas = ExtResource("2_4yvfh")
-region = Rect2(16, 0, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_a435v"]
 atlas = ExtResource("2_4yvfh")
 region = Rect2(0, 0, 16, 16)
@@ -50,9 +46,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eo14s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mu043")
 }],
 "loop": 1,
 "name": &"default",
@@ -81,6 +74,7 @@ position = Vector2(8, 8)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1145837448]
 sprite_frames = SubResource("SpriteFrames_iqjy0")
+animation = &"bloody"
 autoplay = "default"
 
 [node name="Trigger" type="Area2D" parent="Pivot" unique_id=566612508]

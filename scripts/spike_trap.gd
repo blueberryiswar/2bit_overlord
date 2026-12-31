@@ -20,4 +20,5 @@ func trigger_entered(body: Node2D):
 func trap_action():
 	if hero:
 		hero.take_damage(damage)
+	await get_tree().create_timer(1.0).timeout
 	remove_trap()
